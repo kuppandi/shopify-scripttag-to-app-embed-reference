@@ -1,6 +1,6 @@
 # Build notes (2026-12-11)
 
-Not published. No git push, repo or PR; publication waits for founder approval.
+Notes on what was checked against Shopify's docs and what is mocked.
 
 ## Facts checked on shopify.dev today
 
