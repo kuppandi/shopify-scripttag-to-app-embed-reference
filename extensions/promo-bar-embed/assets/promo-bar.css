@@ -1,0 +1,59 @@
+.sp-promo-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 2.75rem;
+  background: var(--sp-promo-bg, #111111);
+  color: var(--sp-promo-fg, #ffffff);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.sp-promo-bar[hidden] {
+  display: none;
+}
+
+.sp-promo-bar--top {
+  top: 0;
+}
+
+.sp-promo-bar--bottom {
+  bottom: 0;
+}
+
+.sp-promo-bar__message {
+  margin: 0;
+}
+
+.sp-promo-bar__message a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.sp-promo-bar__close {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sp-promo-bar__close:focus-visible,
+.sp-promo-bar__message a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

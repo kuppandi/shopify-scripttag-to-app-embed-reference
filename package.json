@@ -1,0 +1,14 @@
+{
+  "name": "shopify-scripttag-to-app-embed-reference",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Reference for moving a Shopify storefront ScriptTag widget to a theme app extension app embed: embed block, activation detection, deep link, migration plan, and guarded ScriptTag cleanup.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

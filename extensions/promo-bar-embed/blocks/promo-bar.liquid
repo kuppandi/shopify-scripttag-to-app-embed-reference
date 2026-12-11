@@ -1,0 +1,122 @@
+{%- comment -%}
+  AFTER: the promo bar as an app embed block.
+  Handle (filename without extension) = "promo-bar". The activation deep link
+  and settings_data.json detection in src/activation.js both key off it.
+  Config that used to come from the app server is now block settings the
+  merchant edits in the theme editor. No network calls.
+{%- endcomment -%}
+{%- liquid
+  assign show = false
+  if block.settings.message != blank
+    if block.settings.pages == 'all' or template.name == block.settings.pages
+      assign show = true
+    endif
+  endif
+  # A new message gets a new key, so shoppers who dismissed the old one see it.
+  assign message_hash = block.settings.message | md5 | slice: 0, 12
+  assign dismiss_key = 'sp-promo-bar:' | append: block.id | append: ':' | append: message_hash
+-%}
+{%- if show -%}
+  <div
+    id="sp-promo-bar"
+    class="sp-promo-bar sp-promo-bar--{{ block.settings.position }}"
+    role="region"
+    aria-label="Announcement"
+    data-dismiss-key="{{ dismiss_key }}"
+    data-dismiss-days="{{ block.settings.dismiss_days }}"
+    style="--sp-promo-bg: {{ block.settings.background }}; --sp-promo-fg: {{ block.settings.text_color }};"
+  >
+    <p class="sp-promo-bar__message">
+      {%- if block.settings.link != blank -%}
+        <a href="{{ block.settings.link | escape }}">{{ block.settings.message | escape }}</a>
+      {%- else -%}
+        {{- block.settings.message | escape -}}
+      {%- endif -%}
+    </p>
+    {%- if block.settings.dismissible -%}
+      <button type="button" class="sp-promo-bar__close" aria-label="Dismiss announcement">&times;</button>
+    {%- endif -%}
+  </div>
+  {%- if block.settings.dismissible -%}
+    {%- comment -%} Synchronous check so a dismissed bar does not flash before the async asset loads. {%- endcomment -%}
+    <script>
+      try {
+        if (Number(localStorage.getItem({{ dismiss_key | json }})) > Date.now()) {
+          document.getElementById('sp-promo-bar').hidden = true;
+        }
+      } catch (e) {}
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Promo bar",
+  "target": "body",
+  "javascript": "promo-bar.js",
+  "stylesheet": "promo-bar.css",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "Free shipping on orders over $50"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "pages",
+      "label": "Show on",
+      "options": [
+        { "value": "all", "label": "All pages" },
+        { "value": "index", "label": "Home page" },
+        { "value": "product", "label": "Product pages" },
+        { "value": "collection", "label": "Collection pages" }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "checkbox",
+      "id": "dismissible",
+      "label": "Let shoppers dismiss the bar",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "dismiss_days",
+      "label": "Keep hidden after dismiss",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "d",
+      "default": 7
+    }
+  ]
+}
+{% endschema %}
