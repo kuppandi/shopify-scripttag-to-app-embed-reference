@@ -1,5 +1,7 @@
 # Shopify ScriptTag to App Embed Reference
 
+> **Check any store or your script host free:** [shearpin.dev/scripttag-checker](https://shearpin.dev/scripttag-checker) (82% of 438 Shopify case-study stores still load ScriptTags; [read the scan](https://shearpin.dev/scripttag-report)). Need the ScriptTag → App Embed migration shipped as a tested PR? Fixed $1,950 in 7 business days — **our first three clients pay after delivery**: [shearpin.dev/shopify-app-developers](https://shearpin.dev/shopify-app-developers?topic=scripttags) · [Book 15 min](https://cal.com/shearpin/15min).
+
 Reference code and an offline test harness for moving a storefront widget from a ScriptTag to a theme app extension app embed. It covers the merchant activation step and removing the old ScriptTag safely.
 
 ## The problem
